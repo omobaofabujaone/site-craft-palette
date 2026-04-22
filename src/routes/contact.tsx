@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, type Resolver } from "react-hook-form";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Mail, MapPin, Send, ShieldCheck } from "lucide-react";
@@ -61,6 +60,21 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
+const zodFormResolver: Resolver<FormValues> = async (values) => {
+  const result = schema.safeParse(values);
+  if (result.success) {
+    return { values: result.data, errors: {} };
+  }
+  const errors: Record<string, { type: string; message: string }> = {};
+  for (const issue of result.error.issues) {
+    const key = issue.path.join(".") || "form";
+    if (!errors[key]) {
+      errors[key] = { type: issue.code ?? "validation", message: issue.message };
+    }
+  }
+  return { values: {} as FormValues, errors: errors as never };
+};
+
 function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
 
@@ -71,7 +85,7 @@ function ContactPage() {
     reset,
     formState: { errors },
   } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodFormResolver,
     defaultValues: { name: "", email: "", description: "" },
     mode: "onTouched",
   });
