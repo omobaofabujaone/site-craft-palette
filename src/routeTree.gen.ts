@@ -13,6 +13,8 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PortfolioImagesRouteImport } from './routes/portfolio.images'
+import { Route as PortfolioDocumentsRouteImport } from './routes/portfolio.documents'
 
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
@@ -34,18 +36,32 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioImagesRoute = PortfolioImagesRouteImport.update({
+  id: '/portfolio/images',
+  path: '/portfolio/images',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioDocumentsRoute = PortfolioDocumentsRouteImport.update({
+  id: '/portfolio/documents',
+  path: '/portfolio/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/services': typeof ServicesRoute
+  '/portfolio/documents': typeof PortfolioDocumentsRoute
+  '/portfolio/images': typeof PortfolioImagesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/services': typeof ServicesRoute
+  '/portfolio/documents': typeof PortfolioDocumentsRoute
+  '/portfolio/images': typeof PortfolioImagesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,34 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/services': typeof ServicesRoute
+  '/portfolio/documents': typeof PortfolioDocumentsRoute
+  '/portfolio/images': typeof PortfolioImagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/services'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/services'
+    | '/portfolio/documents'
+    | '/portfolio/images'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/services'
-  id: '__root__' | '/' | '/about' | '/contact' | '/services'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/services'
+    | '/portfolio/documents'
+    | '/portfolio/images'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/services'
+    | '/portfolio/documents'
+    | '/portfolio/images'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +104,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   ServicesRoute: typeof ServicesRoute
+  PortfolioDocumentsRoute: typeof PortfolioDocumentsRoute
+  PortfolioImagesRoute: typeof PortfolioImagesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +138,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio/images': {
+      id: '/portfolio/images'
+      path: '/portfolio/images'
+      fullPath: '/portfolio/images'
+      preLoaderRoute: typeof PortfolioImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/documents': {
+      id: '/portfolio/documents'
+      path: '/portfolio/documents'
+      fullPath: '/portfolio/documents'
+      preLoaderRoute: typeof PortfolioDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,7 +160,18 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   ServicesRoute: ServicesRoute,
+  PortfolioDocumentsRoute: PortfolioDocumentsRoute,
+  PortfolioImagesRoute: PortfolioImagesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
