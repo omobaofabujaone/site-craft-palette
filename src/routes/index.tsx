@@ -55,7 +55,7 @@ function HomePage() {
               </h1>
               <p className="mt-7 max-w-2xl text-lg text-muted-foreground text-pretty">
                 Abbah Consulting is a strategy and intelligence firm for Nigerian MSMEs and startups.
-                We help founders move from ambition to evidence — with research, structure, and decisions you can defend.
+                We help founders move from ambition to evidence, with research, structure, and decisions you can defend.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button asChild size="lg" className="bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90 transition-all hover:-translate-y-0.5">
@@ -101,7 +101,6 @@ function HomePage() {
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
             <div className="text-xs uppercase tracking-widest text-gold">Who we are</div>
-            <h2 className="mt-3 font-display text-3xl lg:text-4xl">The 30-second version.</h2>
           </div>
           <div className="lg:col-span-8 space-y-6 text-lg text-muted-foreground text-pretty">
             <p>
