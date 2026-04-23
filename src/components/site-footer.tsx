@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14 grid gap-10 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <img src={logo} alt="Abbah Consulting" className="h-10 w-10 rounded-full ring-1 ring-border/60" />
+            <img src={logo} alt="Abbah Consulting" className="h-10 w-10 rounded-md ring-1 ring-border/60 object-cover" />
             <div>
               <div className="font-display text-lg">Abbah Consulting</div>
               <div className="text-xs text-muted-foreground tracking-widest uppercase">Strategy · Intelligence · Growth</div>

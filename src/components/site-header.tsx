@@ -55,7 +55,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/60">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
-          <img src={logo} alt="Abbah Consulting" className="h-9 w-9 rounded-full ring-1 ring-border/60 transition-transform group-hover:scale-105" />
+          <img src={logo} alt="Abbah Consulting" className="h-9 w-9 rounded-md ring-1 ring-border/60 object-cover transition-transform group-hover:scale-105" />
           <span className="font-display text-lg tracking-tight">
             Abbah <span className="text-muted-foreground">Consulting</span>
           </span>
