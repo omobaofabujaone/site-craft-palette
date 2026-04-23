@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, Compass, LineChart, Users, Wrench, Sparkles, BarChart3, Layers } from "lucide-react";
-import logo from "@/assets/abbah-logo.png";
+import heroArt from "@/assets/about-hero.png";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -68,14 +68,20 @@ function HomePage() {
             </div>
           </motion.div>
 
-          {/* floating logo */}
+          {/* hero artwork */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 0.9, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.2 }}
-            className="hidden lg:block absolute right-10 top-28"
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="hidden lg:block absolute right-6 top-16 xl:right-10"
           >
-            <img src={logo} alt="" className="h-72 w-72 opacity-90 drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]" />
+            <motion.img
+              src={heroArt}
+              alt="Strategy and growth illustration — interlocking pieces forming an upward arrow with a rising bar chart"
+              className="h-[26rem] xl:h-[30rem] w-auto drop-shadow-[0_40px_80px_rgba(0,0,0,0.55)]"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            />
           </motion.div>
         </div>
       </section>
