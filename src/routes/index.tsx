@@ -35,54 +35,64 @@ function HomePage() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-hero">
         <div className="absolute inset-0 grid-lines opacity-60 pointer-events-none" />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-24 pb-32 lg:pt-36 lg:pb-44">
-          <motion.div
-            initial="hidden"
-            animate="show"
-            variants={fadeUp}
-            className="max-w-4xl"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/40 px-3 py-1 text-xs uppercase tracking-widest text-muted-foreground backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              Strategy · Intelligence · Growth
-            </div>
-            <h1 className="mt-6 font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-balance">
-              Your business has potential.
-              <span className="block bg-gradient-to-r from-gold via-gold-soft to-teal bg-clip-text text-transparent">
-                We build the strategy to prove it.
-              </span>
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg text-muted-foreground text-pretty">
-              Abbah Consulting is a strategy and intelligence firm for Nigerian MSMEs and startups.
-              We help founders move from ambition to evidence — with research, structure, and decisions you can defend.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Button asChild size="lg" className="bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90">
-                <Link to="/contact">
-                  Book a consultation <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="border-border/70 bg-card/30 backdrop-blur">
-                <Link to="/services">See how we work</Link>
-              </Button>
-            </div>
-          </motion.div>
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-24 lg:pt-28 lg:pb-32">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <motion.div
+              initial="hidden"
+              animate="show"
+              variants={fadeUp}
+              className="lg:col-span-7"
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/40 px-3 py-1 text-xs uppercase tracking-widest text-muted-foreground backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                Strategy · Intelligence · Growth
+              </div>
+              <h1 className="mt-6 font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-balance">
+                Your business has potential.
+                <span className="block bg-gradient-to-r from-gold via-gold-soft to-teal bg-clip-text text-transparent">
+                  We build the strategy to prove it.
+                </span>
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg text-muted-foreground text-pretty">
+                Abbah Consulting is a strategy and intelligence firm for Nigerian MSMEs and startups.
+                We help founders move from ambition to evidence — with research, structure, and decisions you can defend.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Button asChild size="lg" className="bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90 transition-all hover:-translate-y-0.5">
+                  <Link to="/contact">
+                    Book a consultation <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="border-border/70 bg-card/30 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold/50">
+                  <Link to="/services">See how we work</Link>
+                </Button>
+              </div>
+            </motion.div>
 
-          {/* hero artwork */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:block absolute right-6 top-16 xl:right-10"
-          >
-            <motion.img
-              src={heroArt}
-              alt="Strategy and growth illustration — interlocking pieces forming an upward arrow with a rising bar chart"
-              className="h-[26rem] xl:h-[30rem] w-auto drop-shadow-[0_40px_80px_rgba(0,0,0,0.55)]"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </motion.div>
+            {/* hero artwork — fills its column */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 relative flex justify-center lg:justify-end"
+            >
+              <div
+                aria-hidden
+                className="absolute inset-0 -z-10 blur-3xl opacity-60 pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(closest-side, color-mix(in oklab, var(--color-gold) 35%, transparent), transparent 70%)",
+                }}
+              />
+              <motion.img
+                src={heroArt}
+                alt="Strategy and growth illustration — interlocking pieces forming an upward arrow with a rising bar chart"
+                className="w-full max-w-[520px] lg:max-w-none h-auto lg:h-[640px] xl:h-[720px] object-contain drop-shadow-[0_40px_80px_rgba(0,0,0,0.55)]"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </motion.div>
+          </div>
         </div>
       </section>
 
