@@ -161,7 +161,7 @@ const team = [
   {
     name: "Abbah Mohammed",
     initials: "AM",
-    role: "Data Analyst & Investment Manager",
+    role: "Founder · Data Analyst & Investment Manager",
     value: "Brings clarity and commercial conviction to high-stakes decisions.",
     bio: [
       "A data analyst and investment manager focused on intelligence-led decision-making, financial strategy, and applied analytics.",
@@ -172,7 +172,7 @@ const team = [
   {
     name: "Valiant Obaloluwa",
     initials: "VO",
-    role: "UI/UX Designer",
+    role: "Co-Founder · UI/UX Designer",
     value: "Turns complex information into experiences clients can actually use.",
     bio: [
       "A UI/UX designer specialising in clear, intuitive, and intelligence-driven digital interfaces.",
@@ -183,7 +183,7 @@ const team = [
   {
     name: "Ubong-Abasi Inyang",
     initials: "UI",
-    role: "Aeronautic Engineer",
+    role: "Co-Founder · Aeronautic Engineer",
     value: "Engineers reliable systems out of messy operational realities.",
     bio: [
       "An aeronautic engineer with a strong focus on systems thinking, operational analysis, and technical strategy.",
