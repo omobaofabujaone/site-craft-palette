@@ -31,7 +31,7 @@ export function SiteFooter() {
         <div>
           <div className="text-xs uppercase tracking-widest text-muted-foreground mb-4">Get in touch</div>
           <p className="text-sm text-muted-foreground">
-            Ready to talk strategy? Send us the shape of the problem — we'll come back with a way through.
+            Ready to talk strategy? Send us the shape of the problem we'll come back with a way through.
           </p>
           <Link
             to="/contact"
