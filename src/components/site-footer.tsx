@@ -24,6 +24,7 @@ export function SiteFooter() {
             <li><Link to="/" className="hover:text-foreground text-muted-foreground">Home</Link></li>
             <li><Link to="/services" className="hover:text-foreground text-muted-foreground">Services</Link></li>
             <li><Link to="/about" className="hover:text-foreground text-muted-foreground">About</Link></li>
+            <li><Link to="/profile" className="hover:text-foreground text-muted-foreground">Profile</Link></li>
             <li><Link to="/contact" className="hover:text-foreground text-muted-foreground">Contact</Link></li>
           </ul>
         </div>

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -19,6 +20,11 @@ import { Route as PortfolioDocumentsRouteImport } from './routes/portfolio.docum
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/portfolio/documents': typeof PortfolioDocumentsRoute
   '/portfolio/images': typeof PortfolioImagesRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/portfolio/documents': typeof PortfolioDocumentsRoute
   '/portfolio/images': typeof PortfolioImagesRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/portfolio/documents': typeof PortfolioDocumentsRoute
   '/portfolio/images': typeof PortfolioImagesRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/profile'
     | '/services'
     | '/portfolio/documents'
     | '/portfolio/images'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/profile'
     | '/services'
     | '/portfolio/documents'
     | '/portfolio/images'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/profile'
     | '/services'
     | '/portfolio/documents'
     | '/portfolio/images'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  ProfileRoute: typeof ProfileRoute
   ServicesRoute: typeof ServicesRoute
   PortfolioDocumentsRoute: typeof PortfolioDocumentsRoute
   PortfolioImagesRoute: typeof PortfolioImagesRoute
@@ -115,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  ProfileRoute: ProfileRoute,
   ServicesRoute: ServicesRoute,
   PortfolioDocumentsRoute: PortfolioDocumentsRoute,
   PortfolioImagesRoute: PortfolioImagesRoute,
