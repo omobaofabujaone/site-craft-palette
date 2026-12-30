@@ -159,7 +159,7 @@ function ProfilePage() {
                   </a>
                 ) : (
                   <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-                    <FileText className="h-4 w-4 text-gold" /> Drive link to be added
+                    <FileText className="h-4 w-4 text-gold" />
                   </span>
                 )}
               </div>
