@@ -1,9 +1,10 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { SonnerToaster } from "@/components/sonner-toaster";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SonnerToaster } from "@/components/ui/sonner-toaster";
 
 import appCss from "../styles.css?url";
+import logoUrl from "@/assets/abbah-logo.png?url";
 
 function NotFoundComponent() {
   return (
@@ -47,7 +48,11 @@ export const Route = createRootRoute({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: logoUrl },
+      { rel: "apple-touch-icon", href: logoUrl },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,

@@ -23,12 +23,36 @@ export const Route = createFileRoute("/portfolio/images")({
 });
 
 const images = [
-  { title: "Strategy framework", tag: "Diagram", gradient: "from-navy via-teal to-gold" },
-  { title: "Investment dashboard", tag: "Product", gradient: "from-gold via-gold-soft to-teal" },
-  { title: "Operating model map", tag: "Systems", gradient: "from-teal via-navy to-gold" },
-  { title: "Customer journey", tag: "UX research", gradient: "from-gold-soft via-gold to-navy" },
-  { title: "Brand system", tag: "Identity", gradient: "from-navy via-gold to-teal" },
-  { title: "Reporting suite", tag: "Analytics", gradient: "from-teal via-gold-soft to-navy" },
+  {
+    title: "Customer Journey Map",
+    tag: "Infographic · UX",
+    src: "/portfolio/pictures/customer-journey-map.jpg",
+  },
+  {
+    title: "The Brand Engagement Funnel",
+    tag: "Infographic · Growth",
+    src: "/portfolio/pictures/brand-engagement-funnel.jpg",
+  },
+  {
+    title: "Nigeria Fintech Infrastructure & Transformation",
+    tag: "Infographic · Fintech",
+    src: "/portfolio/pictures/fintech-market-info-graphics-1.jpg",
+  },
+  {
+    title: "Startup Growth Timeline",
+    tag: "Infographic · Strategy",
+    src: "/portfolio/pictures/start-up-growth-timeline.jpg",
+  },
+  {
+    title: "Digital Trends in 2026",
+    tag: "Infographic · Technology",
+    src: "/portfolio/pictures/digital-trends-in-2026.jpg",
+  },
+  {
+    title: "The Market Psychology Paradox",
+    tag: "Infographic · Markets",
+    src: "/portfolio/pictures/the-market-psychology-paradox.jpg",
+  },
 ];
 
 function ImagePortfolio() {
@@ -54,24 +78,27 @@ function ImagePortfolio() {
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {images.map((img, i) => (
             <motion.figure
-              key={img.title}
+              key={img.src}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
               className="group rounded-2xl overflow-hidden border border-border/60 bg-card/40 hover:border-gold/40 transition-all"
             >
-              <div className={`aspect-[4/3] bg-gradient-to-br ${img.gradient} relative overflow-hidden`}>
-                <div className="absolute inset-0 grid-lines opacity-40" />
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-tr from-background/40 to-transparent"
-                  whileHover={{ opacity: 0 }}
-                />
-              </div>
-              <figcaption className="p-5">
-                <div className="text-[10px] uppercase tracking-widest text-teal">{img.tag}</div>
-                <div className="mt-1 font-display text-lg">{img.title}</div>
-              </figcaption>
+              <a href={img.src} target="_blank" rel="noopener noreferrer" className="block">
+                <div className="aspect-[4/3] relative overflow-hidden bg-navy-deep">
+                  <img
+                    src={img.src}
+                    alt={img.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="p-5">
+                  <div className="text-[10px] uppercase tracking-widest text-teal">{img.tag}</div>
+                  <div className="mt-1 font-display text-lg">{img.title}</div>
+                </figcaption>
+              </a>
             </motion.figure>
           ))}
         </div>
