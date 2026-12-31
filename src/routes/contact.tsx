@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useForm, type Resolver } from "react-hook-form";
 import { z } from "zod";
@@ -11,6 +11,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    paper: typeof search.paper === "string" ? search.paper : "",
+  }),
   head: () => ({
     meta: [
       { title: "Contact — Abbah Consulting" },
@@ -38,6 +41,7 @@ function countWords(text: string) {
 }
 
 const schema = z.object({
+  paperTitle: z.string().trim().max(255).optional(),
   name: z
     .string()
     .trim()
@@ -77,6 +81,7 @@ const zodFormResolver: Resolver<FormValues> = async (values) => {
 
 function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
+  const { paper } = Route.useSearch();
 
   const {
     register,
@@ -86,9 +91,19 @@ function ContactPage() {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodFormResolver,
-    defaultValues: { name: "", email: "", description: "" },
+    defaultValues: { name: "", email: "", paperTitle: paper, description: "" },
     mode: "onTouched",
   });
+
+  useEffect(() => {
+    if (paper) {
+      reset((values) => ({
+        ...values,
+        paperTitle: paper,
+        description: values.description || `I would like to request "${paper}".`,
+      }));
+    }
+  }, [paper, reset]);
 
   const description = watch("description") ?? "";
   const wordCount = useMemo(() => countWords(description), [description]);
@@ -97,10 +112,22 @@ function ContactPage() {
   const onSubmit = async (values: FormValues) => {
     setSubmitting(true);
     try {
-      // TODO: backend not yet wired up — stub success for now.
-      await new Promise((r) => setTimeout(r, 700));
+      const endpoint = (import.meta.env as ImportMetaEnv & { VITE_CONTACT_REQUEST_ENDPOINT?: string })
+        .VITE_CONTACT_REQUEST_ENDPOINT;
+      if (!endpoint) {
+        toast.error("Submission is not configured", {
+          description: "Please try again later. This request was not sent.",
+        });
+        return;
+      }
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
       toast.success("Brief received", {
-        description: `Thanks, ${values.name.split(" ")[0]}. We'll be in touch shortly.`,
+        description: `Thanks, ${values.name.split(" ")[0]}. Your request was submitted successfully.`,
       });
       reset();
     } catch {
@@ -165,10 +192,22 @@ function ContactPage() {
               </div>
             </div>
 
+            {paper && (
+              <div className="mt-6">
+                <Label htmlFor="paperTitle">Requested paper</Label>
+                <Input
+                  id="paperTitle"
+                  readOnly
+                  className="mt-2 bg-background/60"
+                  {...register("paperTitle")}
+                />
+              </div>
+            )}
+
             <div className="mt-6">
               <div className="flex items-end justify-between gap-4">
                 <Label htmlFor="description">
-                  Project description <span className="text-muted-foreground font-normal">(up to 1,000 words)</span>
+                  {paper ? "Reason for requesting this paper" : "Project description"} <span className="text-muted-foreground font-normal">(up to 1,000 words)</span>
                 </Label>
                 <span
                   className={`text-xs font-mono ${
